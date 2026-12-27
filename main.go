@@ -21,7 +21,6 @@ import (
 
 const (
 	certsDir = "certs"
-	hostsDir = "hosts"
 )
 
 var (
@@ -59,26 +58,8 @@ func hostPolicy() autocert.HostPolicy {
 				return fmt.Errorf("incoming host %s is not a cname for %s", host, *myRealHost)
 			}
 		}
-		// And that we haven't tried this host too many times.
-		hdir := filepath.Join(*certdir, hostsDir)
-		p := filepath.Join(hdir, filepath.Clean(host))
-		if s, err := os.Stat(p); err != nil {
-			if !os.IsNotExist(err) {
-				// Some other unexpected error here.
-				return err
-			}
-		} else if s != nil && time.Now().Sub(s.ModTime()) < *tryCertNoMoreThan {
-			// Too recently attempted this host.
-			return fmt.Errorf("too recently attempted host %s", host)
-		}
-		// Touch the host file.
-		if _, err := os.Stat(hdir); os.IsNotExist(err) {
-			if err := os.MkdirAll(hdir, 0700); err != nil {
-				return err
-			}
-		}
-		_, err := os.Create(p)
-		return err
+		// allow the request
+		return nil
 	}
 }
 
