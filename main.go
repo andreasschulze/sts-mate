@@ -100,7 +100,7 @@ func main() {
 		os.Exit(2)
 	}
 	if *serveHTTP && (*staging || (*acmeEndpoint != "")) ||
-	 (*staging && (*acmeEndpoint != "")) {
+		(*staging && (*acmeEndpoint != "")) {
 		fmt.Fprintln(os.Stderr, "Only one of --http, --staging, and --acme_endpoint can be used.")
 		os.Exit(2)
 	}
